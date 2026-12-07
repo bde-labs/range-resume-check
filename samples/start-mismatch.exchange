@@ -1,0 +1,9 @@
+method: GET
+length: 10
+partial-bytes: 5
+received-bytes: 2
+range: bytes=0-1
+etag-first: "abc"
+etag: "abc"
+status: 206
+content-range: bytes 0-1/10
