@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "range-resume-check"
+version = "0.1.0"
+description = "Offline RFC 9110 checker for one saved range-resume exchange."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+keywords = ["range", "rfc9110", "http", "content-range", "if-range", "resume"]
+dependencies = []
+
+[project.scripts]
+range-resume-check = "range_resume_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/range-resume-check"
+Issues = "https://github.com/bde-labs/range-resume-check/issues"
+
+[tool.setuptools]
+packages = ["range_resume_check"]

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -t .
+python3 -B - <<'PY'
+import os
+from pathlib import Path
+
+for root, dirs, files in os.walk("."):
+    at_root = Path(root) == Path(".")
+    if at_root and ".git" in dirs:
+        dirs.remove(".git")
+    for name in list(dirs):
+        path = Path(root) / name
+        if path.is_symlink() or name == "__pycache__":
+            raise SystemExit("unexpected link or bytecode directory")
+    for name in files:
+        path = Path(root) / name
+        if path.is_symlink():
+            raise SystemExit("unexpected link or bytecode directory")
+        content = path.read_bytes()
+        if b"\x00" in content:
+            raise SystemExit("NUL byte in file")
+        content.decode("utf-8")
+PY
